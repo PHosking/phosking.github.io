@@ -1,0 +1,238 @@
+---
+import "../styles/global.css";
+
+import { ModeToggle } from "@/components/mode-toggle.tsx";
+import {
+	GithubButton,
+	LinkedinButton,
+	GithubIconLink,
+	LinkedinIconLink,
+} from "@/components/social-buttons";
+import estesParkImage from "@/images/estes-park.webp";
+import californiaImage from "@/images/california.webp";
+---
+
+<script is:inline>
+	const getThemePreference = () => {
+		if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+			return localStorage.getItem('theme');
+		}
+		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	};
+	const isDark = getThemePreference() === 'dark';
+	document.documentElement.classList[isDark ? 'add' : 'remove']('dark');
+ 
+	if (typeof localStorage !== 'undefined') {
+		const observer = new MutationObserver(() => {
+			const isDark = document.documentElement.classList.contains('dark');
+			localStorage.setItem('theme', isDark ? 'dark' : 'light');
+		});
+		observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+	}
+</script>
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="Patrick Hosking's portfolio website" />
+		<title>Patrick Hosking | Portfolio</title>
+	</head>
+
+	<body class="min-h-screen bg-background text-foreground">
+		<!-- Header -->
+		<header class="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md">
+			<div class="container mx-auto px-4 py-4 flex items-center justify-between">
+				<div class="text-lg md:text-xl font-semibold">Patrick Hosking</div>
+				<nav class="flex items-center gap-6">
+					<a href="#projects" class="hover:underline">Projects</a>
+					<a href="#about" class="hover:underline">About</a>
+					<a href="#faq" class="hover:underline">FAQ</a>
+				</nav>
+			</div>
+		</header>
+
+		<!-- Hero Section -->
+		<section class="container mx-auto px-4 py-10 md:py-20">
+			<div class="grid md:grid-cols-2 gap-12 items-center">
+				<div>
+					<h1 class="text-4xl md:text-5xl font-bold mb-6">Hello, I'm Patrick!</h1>
+					<p class="text-muted-foreground mb-8">
+						I'm a software engineer who loves to build fun things, tackle weird problems, and learn new skills.
+					</p>
+					<div class="flex gap-4">
+						<GithubButton client:load />
+						<LinkedinButton client:load />
+					</div>
+				</div>
+				<div class="relative rounded-lg h-96 overflow-hidden">
+					<img src={estesParkImage.src} alt="Patrick Hosking at Estes Park, Colorado" class="w-full h-full object-cover object-bottom-left" />
+					<!-- Floating text -->
+					<div class="absolute bottom-4 right-4 pointer-events-none">
+						<div class="bg-background/90 backdrop-blur-sm px-3 py-2 rounded-lg border border-border shadow-lg pointer-events-auto">
+							<p class="text-sm font-medium text-foreground whitespace-nowrap">Estes Park, CO</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Separator -->
+		<div class="container mx-auto px-4">
+			<hr class="border-border" />
+		</div>
+
+		<!-- Portfolio Section -->
+		<section id="projects" class="container mx-auto px-4 py-10 md:py-20">
+			<div class="text-center mb-12">
+				<p class="text-sm uppercase tracking-wider mb-2">PORTFOLIO</p>
+				<h2 class="text-3xl md:text-4xl font-bold mb-4">Here's some of what I've worked on</h2>
+				<p class="text-muted-foreground max-w-2xl mx-auto">
+					It's a little bit empty here - a majority of my projects aren't open source, but I'm hoping that will change soon!
+				</p>
+			</div>
+			<div class="grid md:grid-cols-2 gap-6">
+				<div class="bg-card border rounded-lg p-6 flex flex-col">
+					<h3 class="text-xl font-semibold mb-2">Funconomics</h3>
+					<p class="text-muted-foreground mb-4">Compare the costs of running serverless vs dedicated servers for your workloads.</p>
+					<div class="bg-muted rounded-lg h-32 flex items-center justify-center">
+						<span class="text-muted-foreground">Project image</span>
+					</div>
+				</div>
+				<div class="bg-card border rounded-lg p-6 flex flex-col items-start relative">
+					<div class="absolute top-4 right-4 bg-accent text-accent-foreground px-3 py-1 text-xs rounded-full font-semibold">
+						Coming Soon
+					</div>
+					<h3 class="text-xl font-semibold mb-2">Next Project</h3>
+					<p class="text-muted-foreground mb-4">Something interesting, perhaps?</p>
+					<div class="bg-muted rounded-lg h-32 flex items-center justify-center w-full">
+						<span class="text-muted-foreground">Woah, a placeholder!</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Separator -->
+		<div class="container mx-auto px-4">
+			<hr class="border-border" />
+		</div>
+
+		<!-- About Section -->
+		<section id="about" class="container mx-auto px-4 py-10 md:py-20">
+			<div class="grid md:grid-cols-2 gap-12 items-center">
+				<div class="relative rounded-lg h-96">
+					<img src={californiaImage.src} alt="Patrick Hosking and Iestin Evans at Torrey Pines, California" class="w-full h-full object-cover object-bottom-left rounded-lg" />
+					<!-- Floating text -->
+					<div class="absolute bottom-4 right-4 pointer-events-none">
+						<div class="bg-background/90 backdrop-blur-sm px-3 py-2 rounded-lg border border-border shadow-lg pointer-events-auto">
+							<p class="text-sm font-medium text-foreground whitespace-nowrap">Torrey Pines, CA</p>
+						</div>
+					</div>
+          <!-- Iestin's floating text -->
+           <div class="absolute -bottom-7 left-2 text-muted-foreground text-sm italic">
+            That's my wife, Iestin (ice-tin)! Say hi!
+           </div>
+				</div>
+				<div>
+					<p class="text-sm uppercase tracking-wider mb-2">ABOUT</p>
+					<h2 class="text-3xl md:text-4xl font-bold mb-6">A developer who loves to build stuff</h2>
+					<p class="text-muted-foreground mb-4">
+						Hello! I'm Patrick Hosking, a passionate web developer who thrives on creating innovative solutions that tackle complex user challenges.
+					</p>
+					<p class="text-muted-foreground mb-4">
+						My attention to detail allows me to enhance every interaction, ensuring it not only boosts productivity but also elevates user satisfaction (something I'm very passionate about).
+					</p>
+          <p class="text-muted-foreground">
+            I'm always looking for ways to improve my skills and hone my craft. I'm a strong believer that a healthy, supportive team can truly achieve the impossible, and I'm always aspiring to be the best leader I can be.
+          </p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Separator -->
+		<div class="container mx-auto px-4">
+			<hr class="border-border" />
+		</div>
+
+		<!-- FAQ / Get to know me Section -->
+		<section id="faq" class="container mx-auto px-4 py-10 md:py-20">
+			<div class="max-w-4xl mx-auto">
+				<div class="flex items-start justify-between mb-12">
+					<div class="flex-1">
+						<h2 class="text-3xl md:text-4xl font-bold mb-4">Frequently asked questions <span class="text-muted-foreground text-2xl italic">(Get to know me!)</span></h2>
+						<p class="text-muted-foreground">
+							There's so much to talk about but so little time to do it in! Here's a few things you might want to know about me.
+						</p>
+					</div>
+				</div>
+				<div class="grid md:grid-cols-2 gap-8">
+					<div class="space-y-6">
+						<div>
+							<h3 class="font-semibold mb-2">What are your hobbies?</h3>
+							<p class="text-muted-foreground">
+                Aside from coding, I love to play games, hike, and spend time with my family. I've also been interested in learning more about music (specifically piano!).
+							</p>
+						</div>
+						<div>
+							<h3 class="font-semibold mb-2">What's your favorite programming language?</h3>
+							<p class="text-muted-foreground">
+								My favorite programming language is TypeScript, simply due to the velocity of development. However, I also love coding in C# as well! I've also had some experience with Python, C++, PHP, and Ruby on Rails. One of these days I'm hoping to try out Rust as well!
+							</p>
+						</div>
+						<div>
+							<h3 class="font-semibold mb-2">What tools do you use when developing?</h3>
+							<p class="text-muted-foreground">
+                I primarily use VS Code / Cursor for my development. Aside from this, I leverage generative AI agents to help accelerate my code by tackling repetitive tasks or simply to ideate on an idea quickly.
+							</p>
+						</div>
+						<div>
+							<h3 class="font-semibold mb-2">What cloud technologies do you use/prefer?</h3>
+							<p class="text-muted-foreground">
+                I've primarily been using <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">AWS</a> for my cloud services; however, I've tried <a href="https://azure.microsoft.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Azure</a> and <a href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">GCP</a> as well. I've used offerings like <a href="https://aws.amazon.com/lambda/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Lambda</a>, <a href="https://aws.amazon.com/s3/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">S3</a>, <a href="https://aws.amazon.com/rds/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">RDS</a>, and <a href="https://aws.amazon.com/sqs/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">SQS</a> to name a few. I'm a huge fan of PostgreSQL, and <a href="https://neon.tech/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Neon</a> has been a dream to work with. I've also had a need for durable workflows, and <a href="https://trigger.dev/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Trigger.dev</a> has been another awesome service to use! I've also been learning more about <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Cloudflare</a> and their offerings (<a href="https://workers.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Cloudflare Workers</a>, <a href="https://www.cloudflare.com/developer-platform/products/r2/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">R2</a>, etc.), which has some great use-cases, and has also been a dream to work with.
+              </p>
+						</div>
+					</div>
+					<div class="space-y-6">
+						<div>
+							<h3 class="font-semibold mb-2">What technologies do you use for development?</h3>
+							<p class="text-muted-foreground mb-4">
+                This is a fun one! I use primarily <a href="https://react.dev/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">React</a>, however I've also used <a href="https://astro.build/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Astro</a> as well (this site was made using it!). Aside from that, I've used <a href="https://nodejs.org/en" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">NodeJS</a>, <a href="https://deno.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Deno</a>, and <a href="https://bun.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Bun</a>, as well as <a href="https://laravel.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Laravel</a>. I'm a fan of <a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Tailwind</a> for styling, and recently I've been loving using <a href="https://biomejs.dev/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Biome</a> for formatting/linting.
+							</p>
+							<p class="text-muted-foreground">
+                <a href="https://kysely.dev/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Kysely</a> has been a big help for writing safe and effective SQL queries, and <a href="https://hono.dev/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Hono</a> has been an absolute blast to work with. I've also used <a href="https://expressjs.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Express</a>, <a href="https://fastify.dev/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">Fastify</a>, and <a href="https://nestjs.com/" target="_blank" rel="noopener noreferrer" class="text-foreground hover:underline">NestJS</a> previously.
+							</p>
+						</div>
+						<div>
+							<h3 class="font-semibold mb-2">How do you communicate with your team/clients?</h3>
+							<p class="text-muted-foreground">
+                One of my biggest tenets is that clear, direct communication is the key to success. I pride myself on being able to communicate clearly and effectively about a problem or task, to either teammates internally or clients externally. Listening to what people have to say and giving relevant feedback is huge, and coming from a place of understanding can help reach goals faster than arguing over trivial matters.
+							</p>
+						</div>
+						<div>
+							<h3 class="font-semibold mb-2">What's your favorite part about being a developer?</h3>
+							<p class="text-muted-foreground">
+                I absolutely love the challenge of solving a problem. There's nothing quite like the feeling of finally getting a solution to work, or finally understanding a concept that was previously confusing. It's a rush, and I love it.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="border-t">
+			<div class="container mx-auto px-4 py-8">
+				<div class="flex justify-between items-center gap-8">
+          <span class="font-semibold">Patrick Hosking</span>
+          <div class="flex items-center gap-4">
+            <ModeToggle client:load />
+            <GithubIconLink client:load />
+            <LinkedinIconLink client:load />
+          </div>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

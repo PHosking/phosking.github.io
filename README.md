@@ -1,13 +1,56 @@
-# Astro with Tailwind
+# Portfolio Website
 
-```sh
-pnpm create astro@latest -- --template with-tailwindcss
+This is my personal portfolio website built with [Astro](https://astro.build) and [React](https://react.dev).
+
+## 🚀 Tech Stack
+
+- **[Astro](https://astro.build)** - Static site framework
+- **[React](https://react.dev)** - UI components
+- **[Tailwind CSS](https://tailwindcss.com)** - Styling
+- **[Radix UI](https://www.radix-ui.com)** - Accessible component primitives
+- **[Biome](https://biomejs.dev)** - Linting and formatting
+
+## 📦 Getting Started
+
+This project uses [pnpm](https://pnpm.io) as the package manager.
+
+### Prerequisites
+
+- Node.js 18+ 
+- pnpm 8+
+
+### Installation
+
+```bash
+pnpm install
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/with-tailwindcss)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/with-tailwindcss)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/with-tailwindcss/devcontainer.json)
+### Development
 
-Astro comes with [Tailwind](https://tailwindcss.com) support out of the box. This example showcases how to style your Astro project with Tailwind.
+Start the development server:
 
-For complete setup instructions, please see our [Tailwind Integration Guide](https://docs.astro.build/en/guides/integrations-guide/tailwind).
+```bash
+pnpm dev
+```
+
+The site will be available at `http://localhost:4321`
+
+### Build
+
+Build the site for production:
+
+```bash
+pnpm build
+```
+
+### Preview
+
+Preview the production build locally:
+
+```bash
+pnpm preview
+```
+
+## 🚢 Deployment
+
+This site is automatically deployed to [GitHub Pages](https://pages.github.com) via GitHub Actions when changes are pushed to the `main` branch.
